@@ -96,7 +96,6 @@ CLI-Examiner/
 │   └── logger.cpp
 │
 ├── CMakeLists.txt
-├── Application.log
 └── README.md
 ```
 
