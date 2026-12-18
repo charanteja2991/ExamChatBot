@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/charanteja/Projects/C++/AI_PROJECT/build",
+  "command": "/usr/bin/c++  -I/home/charanteja/Projects/C++/AI_PROJECT/include -g -std=gnu++17 -DWITH_GZFILEOP -o CMakeFiles/examiner_bot.dir/src/functions.cpp.o -c /home/charanteja/Projects/C++/AI_PROJECT/src/functions.cpp",
+  "file": "/home/charanteja/Projects/C++/AI_PROJECT/src/functions.cpp",
+  "output": "CMakeFiles/examiner_bot.dir/src/functions.cpp.o"
+},
+{
+  "directory": "/home/charanteja/Projects/C++/AI_PROJECT/build",
+  "command": "/usr/bin/c++  -I/home/charanteja/Projects/C++/AI_PROJECT/include -g -std=gnu++17 -DWITH_GZFILEOP -o CMakeFiles/examiner_bot.dir/src/main.cpp.o -c /home/charanteja/Projects/C++/AI_PROJECT/src/main.cpp",
+  "file": "/home/charanteja/Projects/C++/AI_PROJECT/src/main.cpp",
+  "output": "CMakeFiles/examiner_bot.dir/src/main.cpp.o"
+}
+]
