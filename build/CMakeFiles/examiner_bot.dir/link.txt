@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/examiner_bot.dir/link.d CMakeFiles/examiner_bot.dir/src/functions.cpp.o CMakeFiles/examiner_bot.dir/src/main.cpp.o -o examiner_bot  /usr/lib/libcurl.so /usr/lib/libcurl.so
