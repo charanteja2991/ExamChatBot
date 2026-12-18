@@ -1,4 +1,5 @@
 #include "functions.hpp"
+#include "logger.hpp"
 
 #include <cstdlib>
 #include <curl/curl.h>
@@ -9,13 +10,19 @@ using json = nlohmann::json;
 
 size_t WriteCallback(void *contents, size_t size, size_t nmemb, void *userp)
 {
+    loginfo_FNSTART;
+
     auto *buffer = static_cast<std::string *>(userp);
     buffer->append(static_cast<const char *>(contents), size * nmemb);
+
+    loginfo_FNEND;
     return size * nmemb;
 }
 
 std::string BuildSystemInstruction()
 {
+    loginfo << "this function accessed";
+
     return R"EXAMINER(You are a strict, helpful terminal based CLI Examiner Chatbot. Follow these rules strictly:
 
 1. EXAM GENERATION MODE:
@@ -59,10 +66,13 @@ std::string BuildSystemInstruction()
 bool CallGemini(const std::string &api_key, const json &system_instruction,
                 const json &contents_history, std::string &model_reply, std::string &error_msg)
 {
+    loginfo_FNSTART;
+
     CURL *curl = curl_easy_init();
     if (!curl)
     {
         error_msg = "Failed to initialize libcurl.";
+        logerr << "Failed to initialize libcurl. Returning";
         return false;
     }
 
@@ -99,6 +109,8 @@ bool CallGemini(const std::string &api_key, const json &system_instruction,
     if (res != CURLE_OK)
     {
         error_msg = std::string("cURL request failed: ") + curl_easy_strerror(res);
+        logerr << std::string("cURL request failed: ") + curl_easy_strerror(res);
+
         return false;
     }
 
@@ -112,17 +124,25 @@ bool CallGemini(const std::string &api_key, const json &system_instruction,
             {
                 error_msg = "Gemini API error (" + std::to_string(http_code) +
                             "): " + parsed["error"]["message"].get<std::string>();
+
+                logerr << "Gemini API error (" + std::to_string(http_code) +
+                              "): " + parsed["error"]["message"].get<std::string>();
             }
             else
             {
                 error_msg = "HTTP error " + std::to_string(http_code) + ": " + response_body;
+                logerr << "HTTP error " + std::to_string(http_code) + ": " + response_body;
             }
+
+            loginfo << "Returning with false";
             return false;
         }
 
         if (!parsed.contains("candidates") || parsed["candidates"].empty())
         {
             error_msg = "No candidates returned by Gemini API.";
+
+            logerr << "No candidates returned by Gemini API. returning false";
             return false;
         }
 
@@ -139,6 +159,7 @@ bool CallGemini(const std::string &api_key, const json &system_instruction,
         if (combined_text.empty())
         {
             error_msg = "Response contained no text parts.";
+            logerr << "Response contained no text parts. returning false";
             return false;
         }
 
@@ -148,6 +169,7 @@ bool CallGemini(const std::string &api_key, const json &system_instruction,
     catch (const json::exception &ex)
     {
         error_msg = std::string("JSON parse error: ") + ex.what();
+        logerr << std::string("JSON parse error: ") + ex.what();
         return false;
     }
 }

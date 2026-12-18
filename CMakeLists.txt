@@ -10,7 +10,9 @@ find_package(nlohmann_json 3.11.0 REQUIRED)
 
 set(SRCS
     include/functions.hpp
+    include/logger.hpp
     src/functions.cpp
+    src/logger.cpp
     src/main.cpp
 )
 

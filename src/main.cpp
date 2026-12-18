@@ -4,11 +4,13 @@
 #include <string>
 
 #include "functions.hpp"
+#include "logger.hpp"
 
 using json = nlohmann::json;
 
 int main()
 {
+    loginfo << "======================== NEW START ========================";
     //    const char *env_key = std::getenv("");
     std::string api_key = "";
     if (api_key.empty())
@@ -18,6 +20,7 @@ int main()
         if (api_key.empty())
         {
             std::cerr << "API key cannot be empty. Exiting.\n";
+            logwarn << "API key is incomplete";
             return 1;
         }
     }
@@ -25,6 +28,7 @@ int main()
     if (curl_global_init(CURL_GLOBAL_DEFAULT) != CURLE_OK)
     {
         std::cerr << "Failed to initialize global cURL state.\n";
+        logerr << "Failed to initialize global cURL state. Stopping the program";
         return 1;
     }
 
@@ -47,6 +51,7 @@ int main()
         if (user_input == "exit" || user_input == "quit")
         {
             std::cout << "Session ended. Good luck!\n";
+            loginfo << "User Quits";
             break;
         }
 
@@ -66,6 +71,7 @@ int main()
             // Remove the failed turn so history stays consistent
             contents_history.erase(contents_history.size() - 1);
             std::cerr << "\n[Error] " << error_msg << "\n\n";
+            logerr << error_msg;
             continue;
         }
 
@@ -87,6 +93,7 @@ int main()
         std::cout << "\n\n";
     }
 
+    loginfo << "======================== THE END ========================";
     curl_global_cleanup();
     return 0;
 }
